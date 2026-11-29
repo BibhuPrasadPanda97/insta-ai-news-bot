@@ -1,8 +1,10 @@
 name: Daily AI news post
 
 on:
-  schedule:
-    - cron: "30 5 * * *"      # 05:30 UTC = 11:00 IST
+  # No `schedule:` trigger here. GitHub's own cron was firing this 9-10 hours
+  # late every day (its "best effort" scheduling, worse for low-traffic
+  # repos), so an external cron service calls workflow_dispatch below at the
+  # actual 11:00 IST / 05:30 UTC time instead.
   workflow_dispatch:
     inputs:
       publish:
